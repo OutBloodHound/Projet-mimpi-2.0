@@ -1,0 +1,31 @@
+services:
+  mysql_mimpi:
+    image: mysql:8.0
+    container_name: mysql_mimpi
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword   # mot de passe root
+      MYSQL_DATABASE: mimpi        # nom de la base créée au démarrage
+      MYSQL_USER: hugo                # utilisateur
+      MYSQL_PASSWORD: shura_11        # mot de passe utilisateur
+    ports:
+      - "3310:3306"
+    volumes:
+      - mysql_mimpi_data:/var/lib/mysql         # persistance des données
+
+  phpmyadmin_mimpi:
+    image: phpmyadmin/phpmyadmin
+    container_name: phpmyadmin_mimpi
+    restart: always
+    environment:
+      PMA_HOST: mysql_mimpi                    # nom du service MySQL
+      PMA_USER: hugo                     # utilisateur MySQL (souvent root)
+      PMA_PASSWORD: shura_11        # mot de passe MySQL
+    ports:
+      - "8910:80"                         # accès via http://localhost:8080
+    depends_on:
+      - mysql_mimpi
+
+
+
+

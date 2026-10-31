@@ -1,0 +1,169 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon panier — MIMPI{% endblock %}
+
+{% block body %}
+
+    <section class="max-w-5xl mx-auto px-6 pt-16 pb-24">
+
+        <div class="text-center mb-12">
+            <p class="divider-mimpi text-xs uppercase tracking-[0.3em] text-or">Mon compte</p>
+            <h1 class="font-display text-4xl sm:text-5xl mt-3">Mon panier</h1>
+        </div>
+
+        {% if panier is null or panier.panierProduits is empty %}
+
+            <div class="text-center py-20 bg-sable/20 rounded-2xl">
+                <span class="text-or text-xl">✦</span>
+                <p class="font-display text-2xl mt-3">Votre panier est vide</p>
+                <p class="text-sm text-espresso/60 mt-2 mb-6">Découvrez nos bijoux et composez votre sélection.</p>
+                <a href="{{ path('app_home') }}"
+                   class="inline-block border border-or text-or px-8 py-3 rounded-full text-sm uppercase tracking-widest hover:bg-or hover:text-ivoire transition-colors">
+                    Voir les produits
+                </a>
+            </div>
+
+        {% else %}
+
+            {% set total = 0 %}
+
+            {# ================= VERSION DESKTOP : TABLEAU ================= #}
+            <div class="hidden md:block overflow-x-auto rounded-2xl border border-or/15">
+                <table class="w-full text-sm">
+                    <thead>
+                        <tr class="bg-sable/30 text-xs uppercase tracking-widest text-espresso/60">
+                            <th class="text-left px-6 py-4 font-medium">Produit</th>
+                            <th class="text-left px-6 py-4 font-medium">Prix unitaire</th>
+                            <th class="text-left px-6 py-4 font-medium">Quantité</th>
+                            <th class="text-left px-6 py-4 font-medium">Sous-total</th>
+                            <th class="px-6 py-4"></th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-or/10">
+                        {% for panierProduit in panier.panierProduits %}
+                            {% set sousTotal = panierProduit.produit.prix * panierProduit.quantite %}
+                            {% set total = total + sousTotal %}
+                            <tr class="hover:bg-sable/10 transition-colors">
+                                <td class="px-6 py-4">
+                                    <a href="{{ path('app_produit_show', {'id': panierProduit.produit.id}) }}" class="flex items-center gap-4 group">
+                                        <div class="w-16 h-16 rounded-xl bg-gradient-to-br from-sable to-orclair/40 overflow-hidden shrink-0">
+                                            {% if panierProduit.produit.image %}
+                                                <img src="{{ panierProduit.produit.imageUrl }}" alt="{{ panierProduit.produit.nom }}" class="w-full h-full object-cover">
+                                            {% endif %}
+                                        </div>
+                                        <div>
+                                            <p class="font-medium group-hover:text-or transition-colors">{{ panierProduit.produit.nom }}</p>
+                                            {% if panierProduit.produit.couleur %}
+                                                <p class="text-xs text-espresso/50 mt-0.5">{{ panierProduit.produit.couleur }}</p>
+                                            {% endif %}
+                                        </div>
+                                    </a>
+                                </td>
+                                <td class="px-6 py-4 text-espresso/70">{{ panierProduit.produit.prix }} €</td>
+                                <td class="px-6 py-4">
+                                    <form method="POST" action="{{ path('panier_update', {'id': panierProduit.id}) }}" class="flex items-center gap-3">
+                                        <div class="flex items-center border border-or/30 rounded-full overflow-hidden w-fit">
+                                            <button type="button" data-step="-1" class="qty-btn w-8 h-8 flex items-center justify-center text-espresso hover:text-or transition-colors">−</button>
+                                            <input type="number" name="quantite" value="{{ panierProduit.quantite }}" min="1" max="{{ panierProduit.produit.stock }}"
+                                                   class="w-10 text-center border-0 focus:ring-0 bg-transparent text-sm [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none">
+                                            <button type="button" data-step="1" class="qty-btn w-8 h-8 flex items-center justify-center text-espresso hover:text-or transition-colors">+</button>
+                                        </div>
+                                        <button type="submit" class="text-xs uppercase tracking-widest text-or hover:text-espresso transition-colors">
+                                            Mettre à jour
+                                        </button>
+                                    </form>
+                                </td>
+                                <td class="px-6 py-4 text-or font-medium">{{ sousTotal }} €</td>
+                                <td class="px-6 py-4 text-right">
+                                    <form method="POST" action="{{ path('panier_remove', {'id': panierProduit.id}) }}">
+                                        <button type="submit" class="text-xs uppercase tracking-widest text-espresso/40 hover:text-red-500 transition-colors">
+                                            Supprimer
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                    <tfoot>
+                        <tr class="border-t border-or/20">
+                            <td colspan="3" class="px-6 py-5 text-right font-medium uppercase tracking-widest text-xs text-espresso/60">Total</td>
+                            <td class="px-6 py-5 font-display text-xl text-or">{{ total }} €</td>
+                            <td></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+
+            {# ================= VERSION MOBILE : CARTES ================= #}
+            <div class="md:hidden space-y-4">
+                {% for panierProduit in panier.panierProduits %}
+                    {% set sousTotal = panierProduit.produit.prix * panierProduit.quantite %}
+                    {% if loop.first %}{% set total = 0 %}{% endif %}
+                    {% set total = total + sousTotal %}
+                    <div class="bg-ivoire border border-or/15 rounded-2xl p-5">
+                        <a href="{{ path('app_produit_show', {'id': panierProduit.produit.id}) }}" class="flex items-center gap-4">
+                            <div class="w-16 h-16 rounded-xl bg-gradient-to-br from-sable to-orclair/40 overflow-hidden shrink-0">
+                                {% if panierProduit.produit.image %}
+                                    <img src="{{ panierProduit.produit.imageUrl }}" alt="{{ panierProduit.produit.nom }}" class="w-full h-full object-cover">
+                                {% endif %}
+                            </div>
+                            <div class="flex-1">
+                                <p class="font-medium">{{ panierProduit.produit.nom }}</p>
+                                {% if panierProduit.produit.couleur %}
+                                    <p class="text-xs text-espresso/50 mt-0.5">{{ panierProduit.produit.couleur }}</p>
+                                {% endif %}
+                                <p class="text-or text-sm mt-1">{{ panierProduit.produit.prix }} € / unité</p>
+                            </div>
+                        </a>
+
+                        <div class="flex items-center justify-between mt-4 pt-4 border-t border-or/10">
+                            <form method="POST" action="{{ path('panier_update', {'id': panierProduit.id}) }}" class="flex items-center gap-2">
+                                <div class="flex items-center border border-or/30 rounded-full overflow-hidden">
+                                    <button type="button" data-step="-1" class="qty-btn w-8 h-8 flex items-center justify-center text-espresso">−</button>
+                                    <input type="number" name="quantite" value="{{ panierProduit.quantite }}" min="1" max="{{ panierProduit.produit.stock }}"
+                                           class="w-10 text-center border-0 focus:ring-0 bg-transparent text-sm [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none">
+                                    <button type="button" data-step="1" class="qty-btn w-8 h-8 flex items-center justify-center text-espresso">+</button>
+                                </div>
+                                <button type="submit" class="text-[11px] uppercase tracking-widest text-or">Mettre à jour</button>
+                            </form>
+                            <p class="font-medium text-or">{{ sousTotal }} €</p>
+                        </div>
+
+                        <form method="POST" action="{{ path('panier_remove', {'id': panierProduit.id}) }}" class="mt-3">
+                            <button type="submit" class="text-[11px] uppercase tracking-widest text-espresso/40 hover:text-red-500 transition-colors">
+                                Supprimer
+                            </button>
+                        </form>
+                    </div>
+                {% endfor %}
+
+                <div class="flex items-center justify-between bg-sable/30 rounded-2xl px-5 py-4">
+                    <p class="text-xs uppercase tracking-widest text-espresso/60">Total</p>
+                    <p class="font-display text-xl text-or">{{ total }} €</p>
+                </div>
+            </div>
+
+            {# ================= ACTIONS ================= #}
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-6 mt-10">
+                <form method="POST" action="{{ path('panier_clear') }}">
+                    <button type="submit" class="text-xs uppercase tracking-widest text-espresso/50 hover:text-red-500 transition-colors">
+                        Vider le panier
+                    </button>
+                </form>
+
+                <div class="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
+                    <a href="{{ path('app_home') }}"
+                       class="text-xs uppercase tracking-widest text-espresso/60 hover:text-or transition-colors">
+                        Continuer mes achats
+                    </a>
+                    <a href="{{ path('app_commande_new') }}"
+                       class="w-full sm:w-auto text-center bg-or text-ivoire rounded-full px-8 py-3 text-sm uppercase tracking-widest hover:bg-espresso transition-colors">
+                        Passer la commande
+                    </a>
+                </div>
+            </div>
+
+        {% endif %}
+    </section>
+
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}MIMPI — Catégories{% endblock %}
+
+{% block body %}
+
+    {# ================= HERO ================= #}
+    <section class="relative border-y border-or/20 bg-gradient-to-b bg-sable/30 pt-20 pb-16 fade-in">
+        <div class="max-w-3xl mx-auto text-center px-6">
+            <h1 class="font-display text-5xl md:text-6xl tracking-[0.15em] text-espresso mt-3">Catégories</h1>
+            <p class="divider-mimpi text-xs uppercase tracking-[0.35em] text-or mt-5">Explorez nos collections</p>
+        </div>
+    </section>
+
+    {# ================= GRILLE CATÉGORIES ================= #}
+    <section class="max-w-6xl mx-auto px-6 py-20">
+        <div class="grid md:grid-cols-3 gap-8">
+            {% for categorie in categories %}
+                <a href="{{ path('app_categorie_show', {'id': categorie.id}) }}" class="group bg-ivoire rounded-2xl border border-or/10 overflow-hidden hover:shadow-lg transition-shadow">
+                    <div class="aspect-[4/3] bg-gradient-to-br from-sable to-orclair/40 flex items-center justify-center overflow-hidden">
+                        {% set firstProduct = categorie.produits|first %}
+                        {% if firstProduct and firstProduct.image %}
+                            <img src="{{ firstProduct.imageUrl }}" alt="{{ categorie.nomCat }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
+                        {% else %}
+                            <span class="font-display text-3xl text-espresso/20 tracking-[0.15em] uppercase">{{ categorie.nomCat }}</span>
+                        {% endif %}
+                    </div>
+                    <div class="p-6">
+                        <h2 class="font-display text-2xl group-hover:text-or transition-colors">{{ categorie.nomCat }}</h2>
+                        <p class="text-xs uppercase tracking-widest text-espresso/50 mt-1">
+                            {{ categorie.produits|length }} bijou{% if categorie.produits|length > 1 %}x{% endif %}
+                        </p>
+                    </div>
+                </a>
+            {% else %}
+                <div class="col-span-full text-center py-20">
+                    <span class="text-or text-3xl">✦</span>
+                    <p class="font-display text-2xl text-espresso/60 mt-4">Aucune catégorie pour le moment</p>
+                    <p class="text-sm text-espresso/40 mt-2">Revenez bientôt, nous ajoutons régulièrement de nouvelles collections.</p>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    {# ================= NEWSLETTER ================= #}
+    <section class="bg-sable/30 border-t border-or/20">
+        <div class="max-w-2xl mx-auto text-center px-6 py-16">
+            <p class="divider-mimpi text-xs uppercase tracking-[0.3em] text-or mb-4">Newsletter</p>
+            <h2 class="font-display text-3xl mb-6">Restez au courant des nouveautés</h2>
+            <form class="flex flex-col sm:flex-row gap-3 justify-center">
+                <input type="email" placeholder="Votre e-mail"
+                        class="flex-1 max-w-xs rounded-full border border-or/30 px-5 py-3 text-sm bg-ivoire focus:outline-none focus:ring-2 focus:ring-or">
+                <button type="submit"
+                        class="bg-or text-ivoire rounded-full px-6 py-3 text-sm uppercase tracking-widest hover:bg-espresso transition-colors">
+                    S'inscrire
+                </button>
+            </form>
+        </div>
+    </section>
+
+{% endblock %}

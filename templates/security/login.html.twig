@@ -1,0 +1,64 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Connexion — MIMPI{% endblock %}
+
+{# ================= PAGE DE CONNEXION ================= #}
+{% block body %}
+    <section class="max-w-md mx-auto px-6 py-16 md:py-24 ">
+        <div class="text-center mb-8">
+            <h1 class="font-display text-4xl md:text-5xl tracking-[0.15em] text-espresso mt-3">Connexion</h1>
+            <p class="divider-mimpi text-xs uppercase tracking-[0.3em] text-or mt-4">Mon compte</p>
+        </div>
+
+        <div class="bg-ivoire rounded-2xl border border-or/10 p-8">
+            {# Vérifie si l'utilisateur est déjà connecté : si oui, affiche un bandeau avec son identifiant et un lien de déconnexion. #}
+            {% if app.user %}
+                <div class="rounded-md px-4 py-3 text-sm bg-or/10 text-espresso border border-or/30 mb-6">
+                    Vous êtes connecté(e) en tant que {{ app.user.userIdentifier }},
+                    <a href="{{ logout_path() }}" class="text-or hover:text-espresso transition-colors underline">Déconnexion</a>
+                </div>
+            {% endif %}
+
+            <form method="post">
+                {# Affichage de l'erreur d'authentification, traduite via error.messageKey. #}
+                {% if error %}
+                    <div class="rounded-md px-4 py-3 text-sm bg-red-50 text-red-700 border border-red-200 mb-6">
+                        {{ error.messageKey|trans(error.messageData, 'security') }}
+                    </div>
+                {% endif %}
+
+                <div class="space-y-5">
+                    {# name="_username" last_username permet de pré-remplir l'email après une erreur #}
+                    <div>
+                        <label for="username" class="block text-xs uppercase tracking-widest text-espresso/70 mb-2">Email</label>
+                        <input type="email" value="{{ last_username }}" name="_username" id="username"
+                            class="w-full rounded-full border border-or/30 px-5 py-3 text-sm bg-cream text-espresso focus:outline-none focus:ring-2 focus:ring-or"
+                            autocomplete="email" placeholder="votre@email.fr" required autofocus>
+                    </div>
+
+                    {# password name="_password" noms de champs attendus par form_login de Symfony #}
+                    <div>
+                        <label for="password" class="block text-xs uppercase tracking-widest text-espresso/70 mb-2">Mot de passe</label>
+                        <input type="password" name="_password" id="password"
+                            class="w-full rounded-full border border-or/30 px-5 py-3 text-sm bg-cream text-espresso focus:outline-none focus:ring-2 focus:ring-or"
+                            autocomplete="current-password" placeholder="••••••••" required>
+                    </div>
+                    
+                    {# Token CSRF "authenticate" protège le formulaire contre les attaques CSRF #}
+                    <input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('authenticate') }}">
+
+                    <button type="submit"
+                        class="w-full bg-or text-ivoire rounded-full px-6 py-3 text-sm uppercase tracking-widest hover:bg-espresso transition-colors">
+                        Se connecter
+                    </button>
+                </div>
+            </form>
+
+            {# Lien d'inscription : redirige vers la page de création de compte #}
+            <p class="text-center text-sm text-espresso/70 mt-6">*
+                Pas encore de compte ?
+                <a href="{{ path('app_register') }}" class="text-or hover:text-espresso transition-colors font-medium">S'inscrire</a>
+            </p>
+        </div>
+    </section>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier mon profil — MIMPI{% endblock %}
+
+{% block body %}
+    {% form_theme form 'form/form_theme.html.twig' %}
+
+    <section class="max-w-md mx-auto px-6 py-16 md:py-24">
+        <div class="text-center mb-8">
+            <h1 class="font-display text-4xl md:text-5xl tracking-[0.15em] text-espresso mt-3">Mon profil</h1>
+            <p class="divider-mimpi text-xs uppercase tracking-[0.3em] text-or mt-4">Modifier</p>
+        </div>
+
+        <div class="bg-ivoire rounded-2xl border border-or/10 p-8">
+            {{ form_errors(form) }}
+
+            {{ include('user/_form.html.twig', {'button_label': 'Enregistrer'}) }}
+
+            <div class="text-center mt-6">
+                <a href="{{ path('app_user_show', {'id': user.id}) }}" class="text-xs uppercase tracking-widest text-espresso/60 hover:text-or transition-colors">
+                    ← Retour à mon profil
+                </a>
+            </div>
+        </div>
+    </section>
+{% endblock %}

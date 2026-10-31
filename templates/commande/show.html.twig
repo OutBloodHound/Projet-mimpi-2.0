@@ -1,0 +1,94 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Commande {{ commande.numero }} — MIMPI{% endblock %}
+
+{% block body %}
+
+    <section class="max-w-4xl mx-auto px-6 pt-16 pb-24">
+
+        <a href="{{ path('app_commande_index') }}"
+           class="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-espresso/60 hover:text-or transition-colors">
+            ← Mes commandes
+        </a>
+
+        <div class="text-center mt-8 mb-10">
+            <p class="divider-mimpi text-xs uppercase tracking-[0.3em] text-or">Commande</p>
+            <h1 class="font-display text-4xl sm:text-5xl mt-3">Votre commande</h1>
+            <span class="inline-block mt-4 text-xs uppercase tracking-wide px-4 py-1.5 rounded-full bg-or/10 text-espresso">
+                {{ commande.statutLabel }}
+            </span>
+        </div>
+
+        {# ================= INFOS COMMANDE ================= #}
+        <div class="grid sm:grid-cols-2 gap-4 mb-10">
+            <div class="bg-sable/20 rounded-2xl p-5">
+                <p class="text-xs uppercase tracking-widest text-espresso/50 mb-2">Date de commande</p>
+                <p class="text-sm">{{ commande.dateCommande|date('d/m/Y') }}</p>
+                <p class="text-xs uppercase tracking-widest text-espresso/50 mt-2 mb-2">Numéro de commande :</p>
+                <p class="text-sm">{{ commande.numero }}</p>
+            </div>
+            <div class="bg-sable/20 rounded-2xl p-5">
+                <p class="text-xs uppercase tracking-widest text-espresso/50 mb-2">Adresse de livraison</p>
+                <p class="text-sm leading-relaxed">
+                    {{ commande.adresse.numero }} {{ commande.adresse.rue }}<br>
+                    {{ commande.adresse.codePostal }} {{ commande.adresse.ville }}
+                </p>
+            </div>
+        </div>
+
+        {# ================= ARTICLES ================= #}
+        <div class="mb-4">
+            <p class="text-xs uppercase tracking-[0.3em] text-or text-center">Articles commandés</p>
+        </div>
+
+        {# ---- Desktop : tableau ---- #}
+        <div class="hidden md:block overflow-x-auto rounded-2xl border border-or/15">
+            <table class="w-full text-sm">
+                <thead>
+                    <tr class="bg-sable/30 text-xs uppercase tracking-widest text-espresso/60">
+                        <th class="text-left px-6 py-4 font-medium">Produit</th>
+                        <th class="text-left px-6 py-4 font-medium">Prix unitaire</th>
+                        <th class="text-left px-6 py-4 font-medium">Quantité</th>
+                        <th class="text-left px-6 py-4 font-medium">Sous-total</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-or/10">
+                    {% for ligne in commande.ligneCommandes %}
+                        <tr class="hover:bg-sable/10 transition-colors">
+                            <td class="px-6 py-4 font-medium">{{ ligne.produit.nom }}</td>
+                            <td class="px-6 py-4 text-espresso/70">{{ ligne.prixUnitaire }} €</td>
+                            <td class="px-6 py-4 text-espresso/70">{{ ligne.quantite }}</td>
+                            <td class="px-6 py-4 text-or">{{ ligne.prixUnitaire * ligne.quantite }} €</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+                <tfoot>
+                    <tr class="border-t border-or/20">
+                        <td colspan="3" class="px-6 py-5 text-right font-medium uppercase tracking-widest text-xs text-espresso/60">Total</td>
+                        <td class="px-6 py-5 font-display text-xl text-or">{{ commande.prix }} €</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+
+        {# ---- Mobile : cartes ---- #}
+        <div class="md:hidden space-y-3">
+            {% for ligne in commande.ligneCommandes %}
+                <div class="bg-ivoire border border-or/15 rounded-2xl p-5 flex items-center justify-between">
+                    <div>
+                        <p class="font-medium">{{ ligne.produit.nom }}</p>
+                        <p class="text-xs text-espresso/50 mt-0.5">{{ ligne.quantite }} × {{ ligne.prixUnitaire }} €</p>
+                    </div>
+                    <p class="text-or font-medium">{{ ligne.prixUnitaire * ligne.quantite }} €</p>
+                </div>
+            {% endfor %}
+
+            <div class="flex items-center justify-between bg-sable/30 rounded-2xl px-5 py-4">
+                <p class="text-xs uppercase tracking-widest text-espresso/60">Total</p>
+                <p class="font-display text-xl text-or">{{ commande.prix }} €</p>
+            </div>
+        </div>
+
+    </section>
+
+{% endblock %}

@@ -1,0 +1,42 @@
+{{ form_start(form) }}
+    <div class="space-y-5">
+        {{ form_row(form.email, {
+            label: 'Email',
+            type: 'email',
+            attr: {placeholder: 'votre@email.fr'}
+        }) }}
+
+        {{ form_row(form.nom, {
+            label: 'Nom',
+            attr: {placeholder: 'Votre nom'}
+        }) }}
+
+        {{ form_row(form.prenom, {
+            label: 'Prénom',
+            attr: {placeholder: 'Votre prénom'}
+        }) }}
+
+        <p class="text-xs uppercase tracking-[0.3em] text-or mt-6">Changer mon mot de passe :</p>
+        
+        {{ form_row(form.ancienPassword, {
+            label: 'Mot de passe actuel',
+            type: 'password',
+        }) }}
+
+        {{ form_row(form.password.first, {
+            label: 'Nouveau mot de passe',
+            type: 'password',
+        }) }}
+
+        {{ form_row(form.password.second, {
+            label: 'Confirmer le mot de passe',
+            type: 'password',
+        }) }}
+
+
+        <button type="submit"
+            class="w-full bg-or text-ivoire rounded-full px-6 py-3 text-sm uppercase tracking-widest hover:bg-espresso transition-colors">
+            {{ button_label|default('Enregistrer') }}
+        </button>
+    </div>
+{{ form_end(form) }}

@@ -1,0 +1,62 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Produit index{% endblock %}
+
+{% block body %}
+    <h1>Produit index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Prix</th>
+                <th>Nom</th>
+                <th>Couleur</th>
+                <th>Catégories</th>
+                <th>Stock</th>
+                <th>Image</th>
+                <th>actions</th>
+                
+            </tr>
+        </thead>
+        <tbody>
+        {% for produit in produits %}
+            <tr>
+                <td>{{ produit.prix }}</td>
+                <td>{{ produit.nom }}</td>
+                <td>{{ produit.couleur }}</td>
+                <td>
+                    {% for categorie in produit.categorie %}
+                        {{ categorie.nomCat }}{% if not loop.last %}, {% endif %}
+                    {% endfor %}
+                </td>
+                {% if produit.stock != 0 %}
+                    <td>{{ produit.stock }}</td>
+                {% else %}
+                    <p>Rupture de stock</p>
+                {% endif %}
+                <td>
+                    {% if produit.image %}
+                        <img src="{{ produit.imageUrl }}" alt="{{ produit.nom }}" class="w-12 h-12 object-cover rounded">
+                    {% else %}
+                        -
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="{{ path('app_produit_show', {'id': produit.id}) }}">Voir</a>
+                    {% if is_granted('ROLE_ADMIN') %}
+                        <a href="{{ path('app_produit_edit', {'id': produit.id}) }}">Modifier</a>
+                    {% endif %}
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="7">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    {% if is_granted('ROLE_ADMIN') %}
+        <a href="{{ path('app_produit_new') }}">Créer un produit</a>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier l'adresse — MIMPI{% endblock %}
+
+{% block body %}
+
+    <section class="max-w-md mx-auto px-6 pt-16 pb-24">
+
+        <a href="{{ path('app_home') }}" onclick="history.back(); return false;" class="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-espresso/60 hover:text-or transition-colors">
+                ← Retour
+        </a>
+
+        <div class="text-center mt-8 mb-10">
+            <p class="divider-mimpi text-xs uppercase tracking-[0.3em] text-or">Livraison</p>
+            <h1 class="font-display text-4xl sm:text-5xl mt-3">Modifier l'adresse</h1>
+        </div>
+
+        {{ include('adresse/_form.html.twig', {'button_label': 'Enregistrer les modifications'}) }}
+
+        <div class="mt-8">
+            {{ include('adresse/_delete_form.html.twig') }}
+        </div>
+
+    </section>
+
+{% endblock %}

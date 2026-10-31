@@ -1,0 +1,123 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon profil — MIMPI{% endblock %}
+
+{% block body %}
+
+    <section class="max-w-4xl mx-auto px-6 pt-16 pb-24">
+
+        <div class="text-center mb-12">
+            <p class="divider-mimpi text-xs uppercase tracking-[0.3em] text-or">Mon compte</p>
+            <h1 class="font-display text-4xl sm:text-5xl mt-3">Mon profil</h1>
+        </div>
+
+        {# ================= INFORMATIONS PERSONNELLES ================= #}
+        <div class="mb-4">
+            <p class="text-xs uppercase tracking-[0.3em] text-or text-center">Mes informations</p>
+        </div>
+
+        <div class="space-y-6 mb-10">
+            
+            {# --- Champ email --- #}
+            <div>
+                <p class="text-xs uppercase tracking-widest text-espresso/50 mb-2">Email</p>
+                <div class="border border-or/30 rounded-lg px-5 py-3 bg-ivoire text-sm">
+                    {{ user.email }}
+                </div>
+            </div>
+
+            {# --- Champ nom --- #}
+            <div>
+                <p class="text-xs uppercase tracking-widest text-espresso/50 mb-2">Nom</p>
+                <div class="border border-or/30 rounded-lg px-5 py-3 bg-ivoire text-sm">
+                    {{ user.nom }}
+                </div>
+            </div>
+
+            {# --- Champ prénom --- #}
+            <div>
+                <p class="text-xs uppercase tracking-widest text-espresso/50 mb-2">Prénom</p>
+                <div class="border border-or/30 rounded-lg px-5 py-3 bg-ivoire text-sm">
+                    {{ user.prenom }}
+                </div>
+            </div>
+        </div>
+
+        {# ================= ADRESSES ================= #}
+        
+        {# Bloc "Mes adresses" : gère deux cas. #}
+        <div class="mb-4">
+            <p class="text-xs uppercase tracking-[0.3em] text-or text-center">Mes adresses</p>
+        </div>
+
+        {# Si l'utilisateur n'a aucune adresse #}
+        {% if user.adresses is empty %}
+            <div class="text-center py-12 bg-sable/20 rounded-2xl mb-10">
+                <span class="text-or text-xl">✦</span>
+                <p class="font-display text-2xl mt-3">Aucune adresse enregistrée</p>
+                <p class="text-sm text-espresso/60 mt-2">Vous pourrez en ajouter lors de votre prochaine commande.</p>
+            </div>
+        {# Sinon -> boucle sur user.adresses et affiche chaque adresse #}
+        {% else %}
+            <div class="grid sm:grid-cols-2 gap-4 mb-10">
+                {# Boucle for itère sur la collection d'adresses de l'utilisateur #}
+                {% for adresse in user.adresses %}
+                    <div class="bg-sable/20 rounded-2xl p-5">
+                        <p class="text-sm leading-relaxed">
+                            {{ adresse.numero }} {{ adresse.rue }}<br>
+                            {{ adresse.codePostal }} {{ adresse.ville }}
+                        </p>
+                        <p class="text-xs uppercase tracking-widest text-espresso/50 mt-2">{{ adresse.pays }}</p>
+                        <a href="{{ path('app_adresse_edit', {'id': adresse.id}) }}"
+                        class="text-xs uppercase tracking-widest text-or hover:text-espresso transition-colors">
+                        Modifier
+                        </a>
+                    </div>
+                    
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {# redirige vers la création d'une nouvelle adresse #}
+        <div class="text-center mt-10 mb-10">
+            <a href="{{ path('app_adresse_new') }}"
+                class="inline-block bg-or text-ivoire rounded-full px-8 py-3 text-sm uppercase tracking-widest hover:bg-espresso transition-colors">
+                Ajouter une adresse
+            </a>
+        </div>
+
+        {# ================= MES COMMANDES ================= #}
+        <div class="mb-4">
+            <p class="text-xs uppercase tracking-[0.3em] text-or text-center">Mes commandes</p>
+        </div>
+
+        {% if user.commandes is empty %}
+            <div class="text-center py-12 bg-sable/20 rounded-2xl mb-10">
+                <span class="text-or text-xl">✦</span>
+                <p class="font-display text-2xl mt-3">Aucune commande pour l'instant</p>
+                <p class="text-sm text-espresso/60 mt-2 mb-6">Vos futures commandes apparaîtront ici.</p>
+            </div>
+        {% else %}
+            <a href="{{ path('app_commande_index') }}"
+               class="block bg-ivoire border border-or/15 rounded-2xl p-5 hover:border-or/40 transition-colors mb-10">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="font-medium">{{ user.commandes|length }} commande{{ user.commandes|length > 1 ? 's' : '' }}</p>
+                        <p class="text-xs uppercase tracking-widest text-espresso/50 mt-1">Dernière : {{ user.commandes|last.dateCommande|date('d/m/Y') }}</p>
+                    </div>
+                    <span class="text-or text-xs uppercase tracking-widest">Voir →</span>
+                </div>
+            </a>
+        {% endif %}
+
+        {# ================= ACTIONS ================= #}
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mt-10">
+            <a href="{{ path('app_user_edit', {'id': user.id}) }}"
+               class="w-full sm:w-auto text-center bg-or text-ivoire rounded-full px-8 py-3 text-sm uppercase tracking-widest hover:bg-espresso transition-colors">
+                Modifier mes informations
+            </a>
+        </div>
+
+    </section>
+
+{% endblock %}

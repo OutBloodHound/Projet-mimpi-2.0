@@ -1,0 +1,54 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Détail de l'adresse — MIMPI{% endblock %}
+
+{% block body %}
+
+    <section class="max-w-md mx-auto px-6 pt-16 pb-24">
+
+        <a href="{{ path('app_adresse_index') }}"
+           class="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-espresso/60 hover:text-or transition-colors">
+            ← Retour à mes adresses
+        </a>
+
+        <div class="text-center mt-8 mb-10">
+            <p class="divider-mimpi text-xs uppercase tracking-[0.3em] text-or">Livraison</p>
+            <h1 class="font-display text-4xl sm:text-5xl mt-3">Adresse</h1>
+        </div>
+
+        <div class="bg-ivoire rounded-2xl border border-or/10 p-8">
+            <div class="space-y-4">
+                <div>
+                    <p class="text-xs uppercase tracking-widest text-espresso/50 mb-2">Numéro</p>
+                    <div class="border border-or/30 rounded-lg px-5 py-3 bg-cream text-sm">{{ adresse.numero }}</div>
+                </div>
+                <div>
+                    <p class="text-xs uppercase tracking-widest text-espresso/50 mb-2">Rue</p>
+                    <div class="border border-or/30 rounded-lg px-5 py-3 bg-cream text-sm">{{ adresse.rue }}</div>
+                </div>
+                <div>
+                    <p class="text-xs uppercase tracking-widest text-espresso/50 mb-2">Ville</p>
+                    <div class="border border-or/30 rounded-lg px-5 py-3 bg-cream text-sm">{{ adresse.ville }}</div>
+                </div>
+                <div>
+                    <p class="text-xs uppercase tracking-widest text-espresso/50 mb-2">Code postal</p>
+                    <div class="border border-or/30 rounded-lg px-5 py-3 bg-cream text-sm">{{ adresse.codePostal }}</div>
+                </div>
+                <div>
+                    <p class="text-xs uppercase tracking-widest text-espresso/50 mb-2">Pays</p>
+                    <div class="border border-or/30 rounded-lg px-5 py-3 bg-cream text-sm">{{ adresse.pays }}</div>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mt-8">
+                <a href="{{ path('app_adresse_edit', {'id': adresse.id}) }}"
+                   class="w-full sm:w-auto text-center bg-or text-ivoire rounded-full px-8 py-3 text-sm uppercase tracking-widest hover:bg-espresso transition-colors">
+                    Modifier
+                </a>
+                {{ include('adresse/_delete_form.html.twig') }}
+            </div>
+        </div>
+
+    </section>
+
+{% endblock %}

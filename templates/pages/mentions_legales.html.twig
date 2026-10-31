@@ -1,0 +1,98 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mentions légales — MIMPI{% endblock %}
+
+{% block body %}
+
+<section class="max-w-3xl mx-auto px-6 py-20">
+
+    <p class="text-xs tracking-[0.3em] uppercase text-gold mb-4 font-body">Informations légales</p>
+    <h1 class="font-display text-5xl font-light text-ink mb-12">Mentions légales</h1>
+
+    {# ── Éditeur ─────────────────────────────────────────────────────── #}
+    <div class="mb-10">
+        <h2 class="font-display text-2xl font-light text-ink mb-4 pb-2 border-b border-sand">Éditeur du site</h2>
+        <div class="font-body text-sm font-light text-ink/70 leading-relaxed space-y-2">
+            <p><span class="text-ink font-medium">Nom du site :</span> MIMPI</p>
+            <p><span class="text-ink font-medium">Responsable de la publication :</span> [Nom du propriétaire]</p>
+            <p><span class="text-ink font-medium">Adresse :</span> [Adresse complète]</p>
+            <p><span class="text-ink font-medium">Email :</span> contact@mimpi.fr</p>
+            <p><span class="text-ink font-medium">SIRET :</span> [Numéro SIRET]</p>
+        </div>
+    </div>
+
+    {# ── Hébergeur ───────────────────────────────────────────────────── #}
+    <div class="mb-10">
+        <h2 class="font-display text-2xl font-light text-ink mb-4 pb-2 border-b border-sand">Hébergement</h2>
+        <div class="font-body text-sm font-light text-ink/70 leading-relaxed space-y-2">
+            <p><span class="text-ink font-medium">Hébergeur :</span> [Nom de l'hébergeur]</p>
+            <p><span class="text-ink font-medium">Adresse :</span> [Adresse de l'hébergeur]</p>
+            <p><span class="text-ink font-medium">Site :</span> [URL de l'hébergeur]</p>
+        </div>
+    </div>
+
+    {# ── Propriété intellectuelle ─────────────────────────────────────── #}
+    <div class="mb-10">
+        <h2 class="font-display text-2xl font-light text-ink mb-4 pb-2 border-b border-sand">Propriété intellectuelle</h2>
+        <p class="font-body text-sm font-light text-ink/70 leading-relaxed">
+            L'ensemble du contenu de ce site (textes, images, graphismes, logo, icônes) est la propriété exclusive de MIMPI 
+            et est protégé par les lois françaises et internationales relatives à la propriété intellectuelle. 
+            Toute reproduction, représentation, modification ou exploitation non autorisée de tout ou partie de ce site 
+            est strictement interdite.
+        </p>
+    </div>
+
+    {# ── Données personnelles / RGPD ─────────────────────────────────── #}
+    <div class="mb-10">
+        <h2 class="font-display text-2xl font-light text-ink mb-4 pb-2 border-b border-sand">Données personnelles</h2>
+        <div class="font-body text-sm font-light text-ink/70 leading-relaxed space-y-4">
+            <p>
+                Conformément au Règlement Général sur la Protection des Données (RGPD) et à la loi Informatique et Libertés, 
+                vous disposez d'un droit d'accès, de rectification, de suppression et de portabilité de vos données personnelles.
+            </p>
+            <p>
+                Les données collectées (nom, prénom, adresse email, adresse postale) sont utilisées uniquement dans le cadre 
+                du traitement de vos commandes et ne sont jamais cédées à des tiers.
+            </p>
+            <p>
+                Pour exercer vos droits ou pour toute question relative à vos données personnelles, 
+                contactez-nous à l'adresse : <span class="text-gold">contact@mimpi.fr</span>
+            </p>
+        </div>
+    </div>
+
+    {# ── Paiement ────────────────────────────────────────────────────── #}
+    <div class="mb-10">
+        <h2 class="font-display text-2xl font-light text-ink mb-4 pb-2 border-b border-sand">Paiement sécurisé</h2>
+        <p class="font-body text-sm font-light text-ink/70 leading-relaxed">
+            Les paiements en ligne sont sécurisés par Stripe, prestataire de paiement certifié PCI-DSS. 
+            Vos données bancaires ne sont jamais stockées sur nos serveurs.
+        </p>
+    </div>
+
+    {# ── Droit de rétractation ───────────────────────────────────────── #}
+    <div class="mb-10">
+        <h2 class="font-display text-2xl font-light text-ink mb-4 pb-2 border-b border-sand">Droit de rétractation</h2>
+        <p class="font-body text-sm font-light text-ink/70 leading-relaxed">
+            Conformément à l'article L221-18 du Code de la consommation, vous disposez d'un délai de 14 jours 
+            à compter de la réception de votre commande pour exercer votre droit de rétractation, 
+            sans avoir à justifier de motif. Pour ce faire, contactez-nous à contact@mimpi.fr.
+        </p>
+    </div>
+
+    {# ── Cookies ─────────────────────────────────────────────────────── #}
+    <div class="mb-10">
+        <h2 class="font-display text-2xl font-light text-ink mb-4 pb-2 border-b border-sand">Cookies</h2>
+        <p class="font-body text-sm font-light text-ink/70 leading-relaxed">
+            Ce site utilise des cookies strictement nécessaires à son fonctionnement (session utilisateur, panier). 
+            Aucun cookie de tracking ou publicitaire n'est utilisé.
+        </p>
+    </div>
+
+    <p class="font-body text-xs text-ink/40 mt-12 pt-6 border-t border-sand">
+        Dernière mise à jour : {{ "now"|date("d/m/Y") }}
+    </p>
+
+</section>
+
+{% endblock %}

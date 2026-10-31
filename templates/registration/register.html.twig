@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscription — MIMPI{% endblock %}
+
+{% block body %}
+    {% form_theme registrationForm 'form/form_theme.html.twig' %}
+
+    <section class="max-w-md mx-auto px-6 py-16 md:py-24">
+        <div class="text-center mb-8">
+            <h1 class="font-display text-4xl md:text-5xl tracking-[0.15em] text-espresso mt-3">Inscription</h1>
+            <p class="divider-mimpi text-xs uppercase tracking-[0.3em] text-or mt-4">Mon compte</p>
+        </div>
+
+        <div class="bg-ivoire rounded-2xl border border-or/10 p-8">
+            {{ form_errors(registrationForm) }}
+
+            {{ form_start(registrationForm) }}
+                <div class="space-y-5">
+                    {{ form_row(registrationForm.email, {
+                        label: 'Email',
+                        type: 'email',
+                        attr: {placeholder: 'votre@email.fr'}
+                    }) }}
+
+                    {{ form_row(registrationForm.plainPassword, {
+                        label: 'Mot de passe',
+                        attr: {placeholder: '••••••••'}
+                    }) }}
+
+                    {{ form_row(registrationForm.agreeTerms, {
+                        label: "J'accepte les conditions générales de vente"
+                    }) }}
+
+                    <button type="submit"
+                        class="w-full bg-or text-ivoire rounded-full px-6 py-3 text-sm uppercase tracking-widest hover:bg-espresso transition-colors">
+                        Créer mon compte
+                    </button>
+                </div>
+            {{ form_end(registrationForm) }}
+
+            <p class="text-center text-sm text-espresso/70 mt-6">
+                Déjà un compte ?
+                <a href="{{ path('app_login') }}" class="text-or hover:text-espresso transition-colors font-medium">Se connecter</a>
+            </p>
+        </div>
+    </section>
+{% endblock %}

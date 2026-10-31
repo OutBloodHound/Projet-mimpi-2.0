@@ -1,0 +1,19 @@
+{# error404.html.twig #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Page introuvable — MIMPI{% endblock %}
+
+{% block body %}
+<div class="min-h-[60vh] flex flex-col items-center justify-center text-center px-6">
+    <p class="text-or font-display text-8xl font-light mb-4">404</p>
+    <h1 class="font-display text-3xl font-light text-espresso mb-4">
+        Cette page n'existe pas
+    </h1>
+    <p class="font-body text-sm text-espresso/60 mb-8 max-w-sm">
+        La page que vous recherchez a peut-être été déplacée ou supprimée.
+    </p>
+    <a href="{{ path('app_home') }}" class="border border-or text-or px-8 py-3 text-xs tracking-widest uppercase hover:bg-or hover:text-ivoire transition-all">
+        Retour à l'accueil
+    </a>
+</div>
+{% endblock %}

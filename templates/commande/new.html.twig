@@ -1,0 +1,137 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Passer ma commande — MIMPI{% endblock %}
+
+{% block body %}
+
+    <section class="max-w-4xl mx-auto px-6 pt-16 pb-24">
+
+        <div class="text-center mb-10">
+            <p class="divider-mimpi text-xs uppercase tracking-[0.3em] text-or">Finaliser</p>
+            <h1 class="font-display text-4xl sm:text-5xl mt-3">Passer ma commande</h1>
+        </div>
+
+        {% if panier is null or panier.panierProduits is empty %}
+
+            <div class="text-center py-20 bg-sable/20 rounded-2xl">
+                <span class="text-or text-xl">✦</span>
+                <p class="font-display text-2xl mt-3">Votre panier est vide</p>
+                <p class="text-sm text-espresso/60 mt-2 mb-6">Ajoutez des bijoux à votre panier avant de commander.</p>
+                <a href="{{ path('app_produit_index') }}"
+                   class="inline-block border border-or text-or px-8 py-3 rounded-full text-sm uppercase tracking-widest hover:bg-or hover:text-ivoire transition-colors">
+                    Voir les produits
+                </a>
+            </div>
+
+        {% else %}
+
+            {# ================= RÉCAPITULATIF ================= #}
+            <div class="mb-4">
+                <p class="text-xs uppercase tracking-[0.3em] text-or text-center">Récapitulatif</p>
+            </div>
+
+            {% set total = 0 %}
+
+            {# ---- Desktop : tableau ---- #}
+            <div class="hidden md:block overflow-x-auto rounded-2xl border border-or/15">
+                <table class="w-full text-sm">
+                    <thead>
+                        <tr class="bg-sable/30 text-xs uppercase tracking-widest text-espresso/60">
+                            <th class="text-left px-6 py-4 font-medium">Produit</th>
+                            <th class="text-left px-6 py-4 font-medium">Couleur</th>
+                            <th class="text-left px-6 py-4 font-medium">Prix unitaire</th>
+                            <th class="text-left px-6 py-4 font-medium">Quantité</th>
+                            <th class="text-left px-6 py-4 font-medium">Sous-total</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-or/10">
+                        {% for panierProduit in panier.panierProduits %}
+                            {% set sousTotal = panierProduit.produit.prix * panierProduit.quantite %}
+                            {% set total = total + sousTotal %}
+                            <tr class="hover:bg-sable/10 transition-colors">
+                                <td class="px-6 py-4 font-medium">{{ panierProduit.produit.nom }}</td>
+                                <td class="px-6 py-4 text-espresso/70">{{ panierProduit.produit.couleur }}</td>
+                                <td class="px-6 py-4 text-espresso/70">{{ panierProduit.produit.prix }} €</td>
+                                <td class="px-6 py-4 text-espresso/70">{{ panierProduit.quantite }}</td>
+                                <td class="px-6 py-4 text-or">{{ sousTotal }} €</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                    <tfoot>
+                        <tr class="border-t border-or/20">
+                            <td colspan="4" class="px-6 py-5 text-right font-medium uppercase tracking-widest text-xs text-espresso/60">Total</td>
+                            <td class="px-6 py-5 font-display text-xl text-or">{{ total }} €</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+
+            {# ---- Mobile : cartes ---- #}
+            <div class="md:hidden space-y-3">
+                {% for panierProduit in panier.panierProduits %}
+                    {% if loop.first %}{% set total = 0 %}{% endif %}
+                    {% set sousTotal = panierProduit.produit.prix * panierProduit.quantite %}
+                    {% set total = total + sousTotal %}
+                    <div class="bg-ivoire border border-or/15 rounded-2xl p-5 flex items-center justify-between">
+                        <div>
+                            <p class="font-medium">{{ panierProduit.produit.nom }}</p>
+                            <p class="text-xs text-espresso/50 mt-0.5">{{ panierProduit.produit.couleur }} · {{ panierProduit.quantite }} × {{ panierProduit.produit.prix }} €</p>
+                        </div>
+                        <p class="text-or font-medium">{{ sousTotal }} €</p>
+                    </div>
+                {% endfor %}
+
+                <div class="flex items-center justify-between bg-sable/30 rounded-2xl px-5 py-4">
+                    <p class="text-xs uppercase tracking-widest text-espresso/60">Total</p>
+                    <p class="font-display text-xl text-or">{{ total }} €</p>
+                </div>
+            </div>
+
+            {# ================= ADRESSE DE LIVRAISON ================= #}
+            <div class="mt-14 mb-4">
+                <p class="text-xs uppercase tracking-[0.3em] text-or text-center">Adresse de livraison</p>
+            </div>
+
+            {% if adresses is empty %}
+                <div class="text-center py-14 bg-sable/20 rounded-2xl">
+                    <p class="text-sm text-espresso/70 mb-5">Vous n'avez pas encore d'adresse enregistrée.</p>
+                    <a href="{{ path('app_adresse_new') }}" class="inline-block border border-or text-or px-8 py-3 rounded-full text-sm uppercase tracking-widest hover:bg-or hover:text-ivoire transition-colors">
+                        Ajouter une adresse
+                    </a>
+                </div>
+            {% else %}
+                <form method="POST" action="{{ path('app_commande_paiement') }}" data-turbo="false" class="max-w-md mx-auto">
+                    <label class="block text-xs uppercase tracking-widest text-espresso/50 mb-2">Choisir une adresse</label>
+                    <div class="relative">
+                        <select name="adresse_id" required
+                                class="w-full appearance-none rounded-lg border border-or/30 bg-ivoire px-5 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-or/40">
+                            <option value="">-- Choisir une adresse --</option>
+                            {% for adresse in adresses %}
+                                <option value="{{ adresse.id }}">
+                                    {{ adresse.numero }} {{ adresse.rue }}, {{ adresse.ville }} {{ adresse.codePostal }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                        <span class="pointer-events-none absolute right-5 top-1/2 -translate-y-1/2 text-or text-xs">▾</span>
+                    </div>
+
+                    <a href="{{ path('app_adresse_new') }}" class="block text-center text-xs uppercase tracking-widest text-or hover:text-espresso transition-colors mt-4">
+                        + Ajouter une adresse
+                    </a>
+
+                    <button type="submit" class="w-full bg-or text-ivoire rounded-full px-8 py-3 text-sm uppercase tracking-widest hover:bg-espresso transition-colors mt-8">
+                        Payer
+                    </button>
+                </form>
+            {% endif %}
+
+            <div class="text-center mt-8">
+                <a href="{{ path('panier_show') }}" class="text-xs uppercase tracking-widest text-espresso/60 hover:text-or transition-colors">
+                    ← Retour au panier
+                </a>
+            </div>
+
+        {% endif %}
+    </section>
+
+{% endblock %}

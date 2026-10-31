@@ -1,0 +1,39 @@
+{% form_theme form 'form/form_theme.html.twig' %}
+
+<div class="bg-ivoire rounded-2xl border border-or/10 p-8">
+    {{ form_errors(form) }}
+
+    {{ form_start(form) }}
+        <div class="space-y-5">
+            {{ form_row(form.numero, {
+                label: 'Numéro',
+                attr: {placeholder: '12'}
+            }) }}
+
+            {{ form_row(form.rue, {
+                label: 'Rue',
+                attr: {placeholder: 'Rue de la Paix'}
+            }) }}
+
+            {{ form_row(form.ville, {
+                label: 'Ville',
+                attr: {placeholder: 'Paris'}
+            }) }}
+
+            {{ form_row(form.code_postal, {
+                label: 'Code postal',
+                attr: {placeholder: '75001'}
+            }) }}
+
+            {{ form_row(form.pays, {
+                label: 'Pays',
+                attr: {placeholder: 'France'}
+            }) }}
+
+            <button type="submit"
+                    class="w-full bg-or text-ivoire rounded-full px-6 py-3 text-sm uppercase tracking-widest hover:bg-espresso transition-colors">
+                {{ button_label|default('Enregistrer') }}
+            </button>
+        </div>
+    {{ form_end(form) }}
+</div>

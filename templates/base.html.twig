@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        {# Métadonnées de base (encodage, responsive) #}
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        {# Titre de la page, surchargeable dans les templates enfants #}
+        <title>
+            {% block title %}MIMPI — Bijoux
+            {% endblock %}
+        </title>
+
+        {# Favicon (logo Symfony par défaut) #}
+        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
+
+        {# Feuille de style principale (CSS compilé — Tailwind/AssetMapper) #}
+        <link rel="stylesheet" href="{{ asset('styles/app.css') }}">
+
+        {# Blocs à surcharger si besoin de styles/scripts spécifiques par page #}
+        {% block stylesheets %}{% endblock %}
+
+        {% block javascripts %}
+            {% block importmap %}
+                {{ importmap('app') }}
+            {% endblock %}
+        {% endblock %}
+
+        {# Hot reload FrankenPHP : uniquement en dev, ne fait rien en prod #}
+        {% set frankenphpHotReload = app.request.server.get('FRANKENPHP_HOT_RELOAD') %}
+        {% if frankenphpHotReload %}
+            <meta name="frankenphp-hot-reload:url" content="{{ frankenphpHotReload }}">
+            <script src="https://cdn.jsdelivr.net/npm/idiomorph"></script>
+            <script src="https://cdn.jsdelivr.net/npm/frankenphp-hot-reload/+esm" type="module"></script>
+        {% endif %}
+    </head>
+    <body class="bg-cream text-espresso font-sans antialiased min-h-screen flex flex-col">
+
+        {# ===== EN-TÊTE (header) ===== #}
+        <header class="border-b border-or/20 bg-cream/95 backdrop-blur sticky top-0 z-50">
+            <nav class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4 px-6 py-4">
+                {# Logo / nom de la boutique #}
+                <div class="flex flex-col items-center">
+                    <span class="text-or text-sm max-[712px]:text-xs">✦</span>
+                    <a href="{{ path('app_home') }}" class="font-display text-3xl max-[712px]:text-xl tracking-[0.3em] text-espresso uppercase">
+                        MIMPI
+                    </a>
+                    <p class="divider-mimpi text-[9px] uppercase tracking-[0.35em] text-or mt-1">Bijoux</p>
+                </div>
+
+                {# Navigation principale (masquée sur mobile) #}
+                <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm uppercase tracking-wide max-[712px]:hidden">
+                    
+                    <a href="{{ path('app_home') }}" class="hover:text-or transition-colors">Accueil</a>
+
+                    {# Menu déroulant "Catégories" (survol) #}
+                    <div class="relative group">
+                        <button class="nav-link text-ink hover:text-gold transition-colors text-xs tracking-widest uppercase">
+                            Catégories ▾
+                        </button>
+                        <div class="absolute top-full left-0 mt-2 bg-cream border border-or/10 rounded-xl shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 translate-y-1 group-hover:translate-y-0 min-w-48 z-50 py-2 space-y-1">
+                            {% for categorie in categories %}
+                                <a href="{{ path('app_categorie_show', {id: categorie.id}) }}"
+                                class="block px-5 py-2.5 text-xs tracking-widest uppercase text-ink hover:text-or hover:bg-or/5 transition-colors">
+                                    {{ categorie.nomCat }}
+                                </a>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    {# Lien visible uniquement si connecté #}
+                    {% if is_granted('ROLE_USER') %}
+                        <a href="/commande" class="hover:text-or transition-colors">Mes commandes</a>
+                    {% endif %}
+
+                    {# Formulaire de recherche (barre desktop) #}
+                    <form method="get" action="{{ path('app_produit_search') }}" class="relative">
+                        <input type="search" name="q" value="{{ app.request.query.get('q') }}"
+                            placeholder="Rechercher…"
+                            class="w-36 lg:w-48 rounded-full border border-or/30 bg-cream px-4 py-2 pr-9 text-xs focus:outline-none focus:ring-2 focus:ring-or">
+                        <button type="submit" aria-label="Rechercher"
+                                class="absolute right-2 top-1/2 -translate-y-1/2 text-or hover:text-espresso transition-colors">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z"/>
+                            </svg>
+                        </button>
+                    </form>
+
+                    {# Icônes utilisateur : panier, compte, déconnexion ou boutons connexion/inscription #}
+                    {% if is_granted('ROLE_USER') %}
+                        <a href="{{ path('panier_show') }}" class="hover:text-or transition-colors">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z"/>
+                            </svg>
+                        </a>
+                        {% if app.user %}
+                            <a href="{{ path('app_user_show', {id: app.user.id}) }}" class="hover:text-or transition-colors">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.982 18.725A7.488 7.488 0 0 0 12 15.75a7.488 7.488 0 0 0-5.982 2.975m11.963 0a9 9 0 1 0-11.963 0m11.963 0A8.966 8.966 0 0 1 12 21a8.966 8.966 0 0 1-5.982-2.275M15 9.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/>
+                                </svg>
+                            </a>
+                        {% endif %}
+                        <a href="{{ path('app_logout') }}" class="hover:text-or transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m3 0 3-3m0 0-3-3m3 3H9"/>
+                        </svg>
+                        </a>
+                    {% else %}
+                        <a href="{{ path('app_login') }}" class="border border-espresso/20 text-espresso px-4 py-1.5 rounded-full hover:bg-espresso hover:text-ivoire transition-colors">Connexion</a>
+                        <a href="{{ path('app_register') }}"
+                            class="border border-or text-or px-4 py-1.5 rounded-full hover:bg-or hover:text-ivoire transition-colors">
+                            Inscription
+                        </a>
+                    {% endif %}
+
+                    {# Liens admin visibles uniquement pour les administrateurs #}
+                    {% if is_granted('ROLE_ADMIN') %}
+                        <span class="text-espresso/30">|</span>
+                        <a href="/admin/produit" class="hover:text-or transition-colors">Admin produits</a>
+                        <a href="/admin/categorie" class="hover:text-or transition-colors">Admin catégories</a>
+                        <a href="/admin/commande" class="hover:text-or transition-colors">Admin commandes</a>
+                    {% endif %}
+                </div>
+
+                {# Bouton burger (menu mobile, visible seulement < 713px) #}
+                <button id="burger-btn" class="hidden max-[712px]:block text-espresso hover:text-or transition-colors p-1" aria-label="Menu">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </nav>
+        </header>
+
+        {# Voile sombre derrière le menu mobile #}
+        <div id="mobile-overlay" class="hidden max-[712px]:block fixed inset-0 bg-espresso/35 opacity-0 pointer-events-none transition-opacity duration-300 z-[90]"></div>
+
+        {# ===== MENU MOBILE (panneau latéral) ===== #}
+        <div id="mobile-menu" class="fixed top-0 left-0 h-full w-4/5 max-w-xs bg-cream border-r border-or/20 z-[100] -translate-x-full transition-transform duration-300 ease-in-out overflow-y-auto flex flex-col">
+
+            <div class="flex justify-end px-6 py-4 border-b border-or/20">
+                <button id="mobile-close-btn" aria-label="Fermer" class="text-espresso/60 hover:text-or transition-colors text-xl leading-none">✕</button>
+            </div>
+
+            {# Barre de recherche dans le menu mobile #}
+            <form method="get" action="{{ path('app_produit_search') }}" class="flex items-center gap-2 mt-3">
+                    <input type="search" name="q" value="{{ app.request.query.get('q') }}"
+                        placeholder="Rechercher un bijou…"
+                        class="flex-1 rounded-full border border-or/30 bg-cream px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-or">
+                    <button type="submit" aria-label="Rechercher"
+                            class="shrink-0 bg-or text-ivoire rounded-full w-10 h-10 flex items-center justify-center hover:bg-espresso transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z"/>
+                        </svg>
+                    </button>
+                </form>
+
+                {# Liens du menu mobile : accueil, catégories dépliables, panier/commandes ou connexion/inscription #}
+                <div class="flex-1 px-6 py-6 space-y-4 text-sm uppercase tracking-wide">
+                    <a href="{{ path('app_home') }}" class="block hover:text-or transition-colors">Accueil</a>
+
+                    {# Catégories repliables (toggle JS) #}
+                    <div>
+                        <button id="mobile-cat-toggle" class="flex items-center gap-2 text-xs tracking-widest text-espresso/50 mb-2 hover:text-or transition-colors cursor-pointer w-full text-left">
+                            <span id="mobile-cat-arrow">▸</span> Catégories
+                        </button>
+                        <div id="mobile-cat-list" class="space-y-2 pl-5 hidden">
+                            {% for categorie in categories %}
+                                <a href="{{ path('app_categorie_show', {id: categorie.id}) }}" class="block text-xs tracking-widest hover:text-or transition-colors">{{ categorie.nomCat }}</a>
+                            {% endfor %}
+                    </div>
+                </div>
+
+                {% if is_granted('ROLE_USER') %}
+                    <hr class="border-or/10">
+                    <a href="/commande" class="block hover:text-or transition-colors">Mes commandes</a>
+                    <a href="{{ path('panier_show') }}" class="block hover:text-or transition-colors">Panier</a>
+                    {% if app.user %}
+                        <a href="{{ path('app_user_show', {id: app.user.id}) }}" class="block hover:text-or transition-colors">Mon compte</a>
+                    {% endif %}
+                    <a href="{{ path('app_logout') }}" class="block hover:text-or transition-colors">Déconnexion</a>
+                {% else %}
+                    <hr class="border-or/10">
+                    <div class="flex gap-3">
+                        <a href="{{ path('app_login') }}" class="border border-espresso/20 text-espresso px-4 py-1.5 rounded-full hover:bg-espresso hover:text-ivoire transition-colors text-xs">Connexion</a>
+                        <a href="{{ path('app_register') }}" class="border border-or text-or px-4 py-1.5 rounded-full hover:bg-or hover:text-ivoire transition-colors text-xs">Inscription</a>
+                    </div>
+                {% endif %}
+
+                {% if is_granted('ROLE_ADMIN') %}
+                    <hr class="border-or/10">
+                    <a href="/admin/produit" class="block hover:text-or transition-colors">Admin produits</a>
+                    <a href="/admin/categorie" class="block hover:text-or transition-colors">Admin catégories</a>
+                    <a href="/admin/commande" class="block hover:text-or transition-colors">Admin commandes</a>
+                {% endif %}
+            </div>
+        </div>
+
+        {# Flash messages : messages ponctuels (succès, erreur…) envoyés via le contrôleur #}
+        {% for type, messages in app.flashes %}
+            {% for message in messages %}
+                <div class="max-w-6xl mx-auto mt-4 px-6">
+                    <div class="rounded-md px-4 py-3 text-sm
+                        {% if type == 'error' %} bg-red-50 text-red-700 border border-red-200
+                        {% elseif type == 'success' %} bg-or/10 text-espresso border border-or/30
+                        {% else %} bg-sable/30 text-espresso border border-or/20
+                        {% endif %}">
+                        {{ message }}
+                    </div>
+                </div>
+            {% endfor %}
+        {% endfor %}
+
+        {# Contenu principal de la page (surchargé par chaque template enfant) #}
+        <main class="flex-1">
+            {% block body %}{% endblock %}
+        </main>
+
+        {# ===== PIED DE PAGE (footer) ===== #}
+        <footer class="bg-espresso text-ivoire">
+            {# Colonnes du footer : présentation, boutique, infos légales, réseaux sociaux #}
+            <div class="max-w-6xl mx-auto px-6 py-14 grid gap-10 sm:grid-cols-2 md:grid-cols-4 max-[712px]:text-center">
+                <div>
+                    <p class="font-display text-2xl tracking-[0.2em] uppercase">MIMPI</p>
+                    <p class="mt-3 text-sm text-ivoire/70 leading-relaxed">
+                        Des bijoux pensés pour révéler votre personnalité, au quotidien.
+                    </p>
+                </div>
+                <div>
+                    <p class="text-xs uppercase tracking-widest text-orclair mb-3">Boutique</p>
+                    <ul class="space-y-2 text-sm text-ivoire/80">
+                        <li><a href="/categorie" class="hover:text-orclair">Catégories</a></li>
+                        {% if app.user %}
+                            <li><a href="{{ path('app_user_show', {id: app.user.id}) }}"  class="hover:text-orclair">Mon compte</a></li>
+                        {% endif %}
+                    </ul>
+                </div>
+                <div>
+                    <p class="text-xs uppercase tracking-widest text-orclair mb-3">Informations légales</p>
+                    <ul class="space-y-2 text-sm text-ivoire/80">
+                        <li><a href="{{ path('mentions_legales') }}" class="hover:text-sand transition-colors">Mentions légales</a></li>
+                        <li><a href="#" class="hover:text-orclair">Livraison &amp; retours</a></li>
+                        <li><a href="#" class="hover:text-orclair">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="text-xs uppercase tracking-widest text-orclair mb-3">Suivez-nous</p>
+                    <ul class="space-y-2 text-sm text-ivoire/80">
+                        <li><a href="#" class="hover:text-orclair">Instagram</a></li>
+                        <li><a href="#" class="hover:text-orclair">TikTok</a></li>
+                    </ul>
+                </div>
+            </div>
+            {# Bandeau copyright #}
+            <div class="border-t border-ivoire/10">
+                <p class="text-center text-xs text-ivoire/50 py-5">
+                    E-commerce — Projet DWWM {{ "now"|date("Y") }}
+                </p>
+            </div>
+        </footer>
+    </body>
+</html>

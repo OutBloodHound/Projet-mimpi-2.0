@@ -1,0 +1,175 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}MIMPI — L'éclat de votre personnalité{% endblock %}
+
+{% block body %}
+
+    {# ================= HERO ================= #}
+    <section class="section-hero relative bg-cover bg-center bg-no-repeat pt-24 pb-20 fade-in">
+        <div class="absolute inset-0 bg-gradient-to-b from-cream/40 via-cream/20 to-cream/40"></div>
+        <div class="relative max-w-3xl mx-auto text-center px-6">
+            {# logo #}
+            <span class="text-or text-xl">✦</span>
+            <h1 class="font-display text-6xl md:text-7xl tracking-[0.15em] text-espresso mt-3">MIMPI</h1>
+            <p class="divider-mimpi text-xs uppercase tracking-[0.35em] text-or mt-5">Bijoux</p>
+            <p class="text-sm uppercase tracking-[0.2em] text-espresso/70 mt-4">
+                L'éclat de votre personnalité
+            </p>
+            {# Bouton qui redirige vers la page des catégories #}
+            <a href="{{ path('app_categorie_index')}}"
+                class="inline-block mt-8 border border-or text-or px-8 py-3 rounded-full text-sm uppercase tracking-widest hover:bg-or hover:text-ivoire transition-colors">
+                Découvrir la collection
+            </a>
+        </div>
+    </section>
+
+    {# ================= BANDEAU CONFIANCE ================= #}
+    <section class="border-y border-or/20 bg-sable/30">
+        <div class="max-w-6xl mx-auto px-6 py-6 grid grid-cols-2 md:grid-cols-4 gap-6 text-center text-xs uppercase tracking-wide text-espresso/80">
+            <div>Livraison offerte dès 40€</div>
+            <div>Paiement 100% sécurisé</div>
+            <div>Satisfait ou remboursé</div>
+            <div>Fait avec soin</div>
+        </div>
+    </section>
+
+    {# ================= PRODUITS PHARES ================= #}
+    <section class="max-w-6xl mx-auto px-6 py-20">
+        <div class="text-center mb-12">
+            <p class="divider-mimpi text-xs uppercase tracking-[0.3em] text-or">Sélection</p>
+            <h2 class="font-display text-4xl mt-3">Nos pépites du moment</h2>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+            {# Boucle for : parcourt les produits phares et affiche sa carte de produit #}
+            {% for produit in produits %}
+                <a href="{{ path('app_produit_show', {id: produit.id}) }}" class="group block">
+                    <div class="aspect-square rounded-2xl bg-gradient-to-br from-sable to-orclair/40 flex items-center justify-center overflow-hidden">
+                        {% if produit.image %}
+                            <img src="{{ produit.imageUrl }}" alt="{{ produit.nom }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
+                        {% else %}
+                            <span class="text-espresso/40 text-xs uppercase tracking-widest">Photo produit</span>
+                        {% endif %}
+                    </div>
+                    <p class="mt-3 text-sm font-medium text-espresso group-hover:text-or transition-colors">{{ produit.nom }}</p>
+                    <p class="text-or text-sm font-semibold">{{ produit.prix|number_format(2, ',', ' ') }} €</p>
+                </a>
+            {# Si collection vide, un message de repli est affiché. #}
+            {% else %}
+                <p class="col-span-full text-center text-espresso/60 py-8">Aucun produit disponible pour le moment.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+    {# ================= PRÉSENTATION ================= #}
+    <section class="bg-sable/20">
+        <div class="max-w-6xl mx-auto px-6 py-20 grid md:grid-cols-2 gap-12 items-center">
+            <div class="img-pres aspect-[4/5] rounded-2xl bg-gradient-to-br from-orclair/50 to-sable order-2 md:order-1">
+                <img src="{{ asset('images/image_accueil_ombre.jpg') }}" alt="image présentation" class="w-full h-full object-cover rounded-2xl">
+            </div>
+            {# Image responsive de présentation + texte #}
+            <div class="order-1 md:order-2 max-[712px]:text-center">
+                <p class="text-xs uppercase tracking-[0.3em] text-or mb-4">Notre histoire</p>
+                <h2 class="font-display text-4xl leading-tight mb-6">
+                    Des bijoux qui racontent qui vous êtes
+                </h2>
+                <p class="text-espresso/80 leading-relaxed mb-4">
+                    Chez MIMPI, chaque pièce est choisie pour durer et pour vous ressembler.
+                    Acier inoxydable, dorure durable et finitions soignées : des bijoux du
+                    quotidien pensés pour révéler votre personnalité.
+                </p>
+                {# lien vers les catégories #}
+                <a href="/categorie" class="text-or text-sm uppercase tracking-widest border-b border-or pb-1 hover:text-espresso hover:border-espresso transition-colors">
+                    Voir nos catégories
+                </a>
+            </div>
+        </div>
+    </section>
+
+    {# ================= LIVRAISON ================= #}
+    <section class="max-w-6xl mx-auto px-6 py-20">
+        <div class="text-center mb-12">
+            <p class="divider-mimpi text-xs uppercase tracking-[0.3em] text-or">Service</p>
+            <h2 class="font-display text-4xl mt-3">Livraison &amp; garanties</h2>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8 text-center">
+            <div class="bg-ivoire rounded-2xl p-8 border border-or/10">
+                <div class="w-10 h-10 rounded-full bg-or/10 text-or flex items-center justify-center mx-auto mb-4">✦</div>
+                <h3 class="font-display text-xl mb-2">Livraison rapide</h3>
+                <p class="text-sm text-espresso/70">3 à 4 jours ouvrés en France métropolitaine.</p>
+            </div>
+            <div class="bg-ivoire rounded-2xl p-8 border border-or/10">
+                <div class="w-10 h-10 rounded-full bg-or/10 text-or flex items-center justify-center mx-auto mb-4">✦</div>
+                <h3 class="font-display text-xl mb-2">Paiement sécurisé</h3>
+                <p class="text-sm text-espresso/70">Carte bancaire, Apple Pay ou PayPal.</p>
+            </div>
+            <div class="bg-ivoire rounded-2xl p-8 border border-or/10">
+                <div class="w-10 h-10 rounded-full bg-or/10 text-or flex items-center justify-center mx-auto mb-4">✦</div>
+                <h3 class="font-display text-xl mb-2">Satisfait ou remboursé</h3>
+                <p class="text-sm text-espresso/70">14 jours pour changer d'avis.</p>
+            </div>
+        </div>
+    </section>
+
+    {# ================= VALEURS ================= #}
+    <section class="bg-espresso text-ivoire">
+        <div class="max-w-6xl mx-auto px-6 py-20">
+            <div class="text-center mb-12">
+                <p class="divider-mimpi text-xs uppercase tracking-[0.3em] text-orclair">Nos valeurs</p>
+                <h2 class="font-display text-4xl mt-3">Ce qui nous anime</h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-10 text-center">
+                <div>
+                    <h3 class="font-display text-xl mb-2 text-orclair">Qualité</h3>
+                    <p class="text-sm text-ivoire/70">Des matériaux durables, choisis avec exigence.</p>
+                </div>
+                <div>
+                    <h3 class="font-display text-xl mb-2 text-orclair">Personnalité</h3>
+                    <p class="text-sm text-ivoire/70">Des pièces pour affirmer qui vous êtes, sans artifice.</p>
+                </div>
+                <div>
+                    <h3 class="font-display text-xl mb-2 text-orclair">Proximité</h3>
+                    <p class="text-sm text-ivoire/70">Une équipe à l'écoute, du choix jusqu'au service après-vente.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {# ================= AVIS ================= #}
+    <section class="max-w-6xl mx-auto px-6 py-20">
+        <div class="text-center mb-12">
+            <p class="divider-mimpi text-xs uppercase tracking-[0.3em] text-or">Elles en parlent</p>
+            <h2 class="font-display text-4xl mt-3">Avis de nos clientes</h2>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+            {% for avis in [
+                {nom: 'Camille R.', texte: 'Superbe qualité, exactement comme sur les photos. Livraison rapide !'},
+                {nom: 'Léa M.', texte: 'Je recommande, l\'équipe est adorable et les bijoux tiennent dans le temps.'},
+                {nom: 'Inès B.', texte: 'Très satisfaite, un vrai bon rapport qualité prix.'}
+            ] %}
+                <div class="bg-ivoire rounded-2xl p-6 border border-or/10">
+                    <p class="text-or mb-2">★★★★★</p>
+                    <p class="text-sm text-espresso/80 leading-relaxed mb-4">{{ avis.texte }}</p>
+                    <p class="text-xs uppercase tracking-widest text-espresso/50">{{ avis.nom }}</p>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    {# ================= NEWSLETTER ================= #}
+    <section class="bg-sable/30 border-t border-or/20">
+        <div class="max-w-2xl mx-auto text-center px-6 py-16">
+            <p class="divider-mimpi text-xs uppercase tracking-[0.3em] text-or mb-4">Newsletter</p>
+            <h2 class="font-display text-3xl mb-6">Restez au courant des nouveautés</h2>
+            <form class="flex flex-col sm:flex-row gap-3 justify-center">
+                <input type="email" placeholder="Votre e-mail"
+                        class="flex-1 max-w-xs rounded-full border border-or/30 px-5 py-3 text-sm bg-ivoire focus:outline-none focus:ring-2 focus:ring-or">
+                <button type="submit"
+                        class="bg-or text-ivoire rounded-full px-6 py-3 text-sm uppercase tracking-widest hover:bg-espresso transition-colors">
+                    S'inscrire
+                </button>
+            </form>
+        </div>
+    </section>
+
+{% endblock %}

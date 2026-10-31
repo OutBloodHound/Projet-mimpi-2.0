@@ -1,0 +1,36 @@
+{% use 'form_div_layout.html.twig' %}
+
+{%- block form_widget_simple -%}
+    {%- set attr = attr|merge({class: (attr.class|default('') ~ ' w-full rounded-full border border-or/30 px-5 py-3 text-sm bg-cream text-espresso focus:outline-none focus:ring-2 focus:ring-or')|trim}) -%}
+    {{- parent() -}}
+{%- endblock form_widget_simple -%}
+
+{%- block form_label -%}
+    {%- set label_attr = label_attr|merge({class: (label_attr.class|default('') ~ ' block text-xs uppercase tracking-widest text-espresso/70 mb-2')|trim}) -%}
+    {{- parent() -}}
+{%- endblock form_label -%}
+
+{%- block form_errors -%}
+    {%- if errors|length > 0 -%}
+        <div class="rounded-md px-4 py-3 text-sm bg-red-50 text-red-700 border border-red-200 mb-4">
+            <ul class="space-y-1">
+                {%- for error in errors -%}
+                    <li>{{ error.message }}</li>
+                {%- endfor -%}
+            </ul>
+        </div>
+    {%- endif -%}
+{%- endblock form_errors -%}
+
+{%- block checkbox_widget -%}
+    {%- set attr = attr|merge({class: (attr.class|default('') ~ ' mt-0.5 h-4 w-4 accent-or')|trim}) -%}
+    {{- parent() -}}
+{%- endblock checkbox_widget -%}
+
+{%- block checkbox_row -%}
+    <div class="flex items-start gap-3">
+        {{- form_widget(form) -}}
+        <label for="{{ id }}" class="text-sm leading-relaxed text-espresso/70">{{ label }}</label>
+    </div>
+    {{- form_errors(form) -}}
+{%- endblock checkbox_row -%}
