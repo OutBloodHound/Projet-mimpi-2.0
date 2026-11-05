@@ -14,7 +14,11 @@
 
             <p class="mt-4 text-sm text-espresso/80 leading-relaxed">
                 Un email de confirmation vient d'être envoyé
-                {% if email %}à <span class="font-medium text-espresso">{{ email }}</span>{% else %}à l'adresse que vous venez d'indiquer{% endif %}.
+                {% if email is defined and email %}
+                    à <span class="font-medium text-espresso">{{ email }}</span>
+                {% else %}
+                    à l'adresse que vous venez d'indiquer
+                {% endif %}
                 Cliquez sur le lien qu'il contient pour activer votre compte.
             </p>
 

@@ -41,6 +41,8 @@ class RegistrationController extends AbstractController
                 $this->addFlash('error', 'L\'envoi de l\'email de vérification a échoué. Veuillez réessayer plus tard.');
             }
 
+            $request->getSession()->set('registration_email', $user->getEmail());
+
             return $this->redirectToRoute('app_registration_check_email');
         }
 
@@ -50,9 +52,11 @@ class RegistrationController extends AbstractController
     }
 
     #[Route('/register/check-email', name: 'app_registration_check_email')]
-    public function checkEmail(): Response
+    public function checkEmail(Request $request): Response
     {
-        return $this->render('registration/check_email.html.twig');
+       return $this->render('registration/check_email.html.twig', [
+        'email' => $request->getSession()->remove('registration_email'),
+        ]);
     }
 
 }
