@@ -26,6 +26,7 @@ services:
     depends_on:
       - mysql_mimpi
 
-
+volumes:
+  mysql_mimpi_data:
 
 
