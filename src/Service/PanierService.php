@@ -64,6 +64,17 @@ class PanierService
             return;
         }
 
+        // Récupère le stock réel du produit (0 si stock null)
+        $stock = $panierProduit->getProduit()?->getStock() ?? 0;
+
+         // Refuse une quantité supérieure au stock disponible
+        if ($quantite > $stock) {
+            throw new BusinessException(
+                sprintf('Stock insuffisant : il reste %d article(s) disponible(s).', $stock)
+            );
+        }
+
+
         // Sinon, on met à jour la quantité et on enregistre en BDD
         $panierProduit->setQuantite($quantite);
         $this->em->flush();

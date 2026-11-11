@@ -8,13 +8,13 @@ export default class extends Controller {
 
     step(delta) {
         const input = this.inputTarget;
-        const min = parsInt(input.min, 10) || 1;
-        const max = parsInt(input.max, 10);
-        const value = parsInt(input.value, 10) + delta
+        const min = parseInt(input.min, 10) || 1;
+        const max = parseInt(input.max, 10);
+        const value = parseInt(input.value, 10) + delta
 
         if (value >= min && value <= max) {
             input.value = value;
-            input.dispatachEvent(new Event('change', { bubbles: true })); // Déclenche un événement 'change' pour notifier les autres composants
+            input.dispatchEvent(new Event('change', { bubbles: true })); // Déclenche un événement 'change' pour notifier les autres composants
         }
     }
 }
