@@ -42,6 +42,15 @@ class Commande
     #[ORM\OneToMany(targetEntity: LigneCommande::class, mappedBy: 'commande')]
     private Collection $ligneCommandes;
 
+    #[ORM\Column(length: 30, nullable: true)]
+    private ?string $transporteur = null;
+
+    #[ORM\Column(length: 50, nullable: true)]
+    private ?string $numeroSuivi = null;
+
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
+    private ?\DateTimeImmutable $dateExpedition = null;
+
     public function __construct()
     {
         $this->ligneCommandes = new ArrayCollection();
@@ -161,6 +170,42 @@ class Commande
                 $ligneCommande->setCommande(null);
             }
         }
+
+        return $this;
+    }
+
+    public function getTransporteur(): ?string
+    {
+        return $this->transporteur;
+    }
+
+    public function setTransporteur(?string $transporteur): static
+    {
+        $this->transporteur = $transporteur;
+
+        return $this;
+    }
+
+    public function getNumeroSuivi(): ?string
+    {
+        return $this->numeroSuivi;
+    }
+
+    public function setNumeroSuivi(?string $numeroSuivi): static
+    {
+        $this->numeroSuivi = $numeroSuivi;
+
+        return $this;
+    }
+
+    public function getDateExpedition(): ?\DateTimeImmutable
+    {
+        return $this->dateExpedition;
+    }
+
+    public function setDateExpedition(?\DateTimeImmutable $dateExpedition): static
+    {
+        $this->dateExpedition = $dateExpedition;
 
         return $this;
     }
