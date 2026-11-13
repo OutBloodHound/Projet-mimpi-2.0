@@ -273,4 +273,14 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
         return $this;
     }
+
+    public function getNomComplet(): string
+    {
+        return trim(($this->prenom ?? '') . ' ' . ($this->nom ?? ''));
+    }
+
+    public function __toString(): string
+    {
+        return $this->getNomComplet() !== '' ? $this->getNomComplet() : ($this->email ?? '');
+    }
 }

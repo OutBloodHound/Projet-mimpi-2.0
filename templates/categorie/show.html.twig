@@ -13,7 +13,7 @@
     </section>
 
     {# ================= PRODUITS ================= #}
-    <section class="max-w-6xl mx-auto px-6 pb-24">
+    <section data-controller="voir-plus" data-voir-plus-limit-value="8" class="max-w-6xl mx-auto px-6 pb-24">
         {% if categorie.produits is empty %}
             <div class="text-center py-20 bg-sable/20 rounded-2xl">
                 <span class="text-or text-xl">✦</span>
@@ -21,7 +21,7 @@
                 <p class="text-sm text-espresso/60 mt-2">De nouvelles pièces arrivent bientôt dans cette catégorie.</p>
             </div>
         {% else %}
-            <div id="produits-grid" class="grid grid-cols-2 md:grid-cols-4 gap-6">
+            <div id="produits-grid" data-voir-plus-target="grid" class="grid grid-cols-2 md:grid-cols-4 gap-6">
                 {% for produit in categorie.produits %}
                     <a href="{{ path('app_produit_show', {'id': produit.id}) }}" class="produit-card group {{ loop.index0 >= 8 ? 'hidden' : '' }}">
                         <div class="aspect-square rounded-2xl bg-gradient-to-br from-sable to-orclair/40 overflow-hidden relative">
@@ -60,7 +60,7 @@
             {% endif %}
             {% if categorie.produits|length > 8 %}
                 <div class="text-center mt-14">
-                    <button id="voir-plus-btn"
+                    <button id="voir-plus-btn" data-voir-plus-target="button" data-action="click->voir-plus#showMore"
                             class="border border-or text-or px-8 py-3 rounded-full text-sm uppercase tracking-widest hover:bg-or hover:text-ivoire transition-colors">
                         Voir plus
                     </button>

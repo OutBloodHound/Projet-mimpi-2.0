@@ -61,14 +61,14 @@
                                 </td>
                                 <td class="px-6 py-4 text-espresso/70">{{ panierProduit.produit.prix }} €</td>
                                 <td class="px-6 py-4">
-                                    <form method="POST" action="{{ path('panier_update', {'id': panierProduit.id}) }}" class="flex items-center gap-3">
-                                        <div class="flex items-center border border-or/30 rounded-full overflow-hidden w-fit">
-                                            <button type="button" data-step="-1" class="qty-btn w-8 h-8 flex items-center justify-center text-espresso hover:text-or transition-colors">−</button>
-                                            <input type="number" name="quantite" value="{{ panierProduit.quantite }}" min="1" max="{{ panierProduit.produit.stock }}"
+                                    <form method="POST" action="{{ path('panier_update', {'id': panierProduit.id}) }}" data-controller="auto-submit" data-action="change->auto-submit#submit submit->auto-submit#cancel" class="flex items-center gap-3">
+                                        <div data-controller="qty" class="flex items-center border border-or/30 rounded-full overflow-hidden w-fit">
+                                            <button type="button" data-action="click->qty#decrement" class="w-8 h-8 flex items-center justify-center text-espresso hover:text-or transition-colors">−</button>
+                                            <input type="number" name="quantite" value="{{ panierProduit.quantite }}" min="1" max="{{ panierProduit.produit.stock }}" data-qty-target="input"
                                                    class="w-10 text-center border-0 focus:ring-0 bg-transparent text-sm [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none">
-                                            <button type="button" data-step="1" class="qty-btn w-8 h-8 flex items-center justify-center text-espresso hover:text-or transition-colors">+</button>
+                                            <button type="button" data-action="click->qty#increment" class="w-8 h-8 flex items-center justify-center text-espresso hover:text-or transition-colors">+</button>
                                         </div>
-                                        <button type="submit" class="text-xs uppercase tracking-widest text-or hover:text-espresso transition-colors">
+                                        <button type="submit" data-auto-submit-target="fallback" class="text-xs uppercase tracking-widest text-or hover:text-espresso transition-colors">
                                             Mettre à jour
                                         </button>
                                     </form>
@@ -117,14 +117,14 @@
                         </a>
 
                         <div class="flex items-center justify-between mt-4 pt-4 border-t border-or/10">
-                            <form method="POST" action="{{ path('panier_update', {'id': panierProduit.id}) }}" class="flex items-center gap-2">
-                                <div class="flex items-center border border-or/30 rounded-full overflow-hidden">
-                                    <button type="button" data-step="-1" class="qty-btn w-8 h-8 flex items-center justify-center text-espresso">−</button>
-                                    <input type="number" name="quantite" value="{{ panierProduit.quantite }}" min="1" max="{{ panierProduit.produit.stock }}"
+                            <form method="POST" action="{{ path('panier_update', {'id': panierProduit.id}) }}" data-controller="auto-submit" data-action="change->auto-submit#submit submit->auto-submit#cancel" class="flex items-center gap-2">
+                                <div data-controller="qty" class="flex items-center border border-or/30 rounded-full overflow-hidden">
+                                    <button type="button" data-action="click->qty#decrement" class="w-8 h-8 flex items-center justify-center text-espresso">−</button>
+                                    <input type="number" name="quantite" value="{{ panierProduit.quantite }}" min="1" max="{{ panierProduit.produit.stock }}" data-qty-target="input"
                                            class="w-10 text-center border-0 focus:ring-0 bg-transparent text-sm [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none">
-                                    <button type="button" data-step="1" class="qty-btn w-8 h-8 flex items-center justify-center text-espresso">+</button>
+                                    <button type="button" data-action="click->qty#increment" class="w-8 h-8 flex items-center justify-center text-espresso">+</button>
                                 </div>
-                                <button type="submit" class="text-[11px] uppercase tracking-widest text-or">Mettre à jour</button>
+                                <button type="submit" data-auto-submit-target="fallback" class="text-[11px] uppercase tracking-widest text-or">Mettre à jour</button>
                             </form>
                             <p class="font-medium text-or">{{ sousTotal }} €</p>
                         </div>

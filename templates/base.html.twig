@@ -34,7 +34,7 @@
             <script src="https://cdn.jsdelivr.net/npm/frankenphp-hot-reload/+esm" type="module"></script>
         {% endif %}
     </head>
-    <body class="bg-cream text-espresso font-sans antialiased min-h-screen flex flex-col">
+    <body class="bg-cream text-espresso font-sans antialiased min-h-screen flex flex-col" data-controller="burger-menu">
 
         {# ===== EN-TÊTE (header) ===== #}
         <header class="border-b border-or/20 bg-cream/95 backdrop-blur sticky top-0 z-50">
@@ -123,7 +123,7 @@
                 </div>
 
                 {# Bouton burger (menu mobile, visible seulement < 713px) #}
-                <button id="burger-btn" class="hidden max-[712px]:block text-espresso hover:text-or transition-colors p-1" aria-label="Menu">
+                <button id="burger-btn" data-action="click->burger-menu#open" class="hidden max-[712px]:block text-espresso hover:text-or transition-colors p-1" aria-label="Menu">
                     <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
                     </svg>
@@ -132,13 +132,13 @@
         </header>
 
         {# Voile sombre derrière le menu mobile #}
-        <div id="mobile-overlay" class="hidden max-[712px]:block fixed inset-0 bg-espresso/35 opacity-0 pointer-events-none transition-opacity duration-300 z-[90]"></div>
+        <div id="mobile-overlay" data-burger-menu-target="overlay" data-action="click->burger-menu#close" class="hidden max-[712px]:block fixed inset-0 bg-espresso/35 opacity-0 pointer-events-none transition-opacity duration-300 z-[90]"></div>
 
         {# ===== MENU MOBILE (panneau latéral) ===== #}
-        <div id="mobile-menu" class="fixed top-0 left-0 h-full w-4/5 max-w-xs bg-cream border-r border-or/20 z-[100] -translate-x-full transition-transform duration-300 ease-in-out overflow-y-auto flex flex-col">
+        <div id="mobile-menu" data-burger-menu-target="menu" class="fixed top-0 left-0 h-full w-4/5 max-w-xs bg-cream border-r border-or/20 z-[100] -translate-x-full transition-transform duration-300 ease-in-out overflow-y-auto flex flex-col">
 
             <div class="flex justify-end px-6 py-4 border-b border-or/20">
-                <button id="mobile-close-btn" aria-label="Fermer" class="text-espresso/60 hover:text-or transition-colors text-xl leading-none">✕</button>
+                <button id="mobile-close-btn" data-action="click->burger-menu#close" aria-label="Fermer" class="text-espresso/60 hover:text-or transition-colors text-xl leading-none">✕</button>
             </div>
 
             {# Barre de recherche dans le menu mobile #}
@@ -160,10 +160,10 @@
 
                     {# Catégories repliables (toggle JS) #}
                     <div>
-                        <button id="mobile-cat-toggle" class="flex items-center gap-2 text-xs tracking-widest text-espresso/50 mb-2 hover:text-or transition-colors cursor-pointer w-full text-left">
-                            <span id="mobile-cat-arrow">▸</span> Catégories
+                        <button id="mobile-cat-toggle" data-action="click->burger-menu#toggleCategories" class="flex items-center gap-2 text-xs tracking-widest text-espresso/50 mb-2 hover:text-or transition-colors cursor-pointer w-full text-left">
+                            <span id="mobile-cat-arrow" data-burger-menu-target="catArrow">▸</span> Catégories
                         </button>
-                        <div id="mobile-cat-list" class="space-y-2 pl-5 hidden">
+                        <div id="mobile-cat-list" data-burger-menu-target="catList" class="space-y-2 pl-5 hidden">
                             {% for categorie in categories %}
                                 <a href="{{ path('app_categorie_show', {id: categorie.id}) }}" class="block text-xs tracking-widest hover:text-or transition-colors">{{ categorie.nomCat }}</a>
                             {% endfor %}
