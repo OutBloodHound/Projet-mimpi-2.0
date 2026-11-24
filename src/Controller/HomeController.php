@@ -13,7 +13,7 @@ final class HomeController extends AbstractController
     public function index(ProduitRepository $produitRepository): Response
     {
         return $this->render('home/index.html.twig', [
-            'produits' => $produitRepository->findBy([], null, 4), // Affiche 4 produits phares sur la page d'accueil
+            'produits' => $produitRepository->findBy([], ['id' => 'DESC'], 8), // 8 cartes et ordre déterministe (les plus récents)
         ]);
     }
 }

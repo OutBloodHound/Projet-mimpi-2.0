@@ -41,6 +41,15 @@
     background: var(--color-or);
 }
 
+/* ---- carrousel produits : masquer la barre de défilement ---- */
+.carousel-no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+.carousel-no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
 /* ---- menu burger ---- */
 
 
