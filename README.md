@@ -3,21 +3,21 @@
 Application web de vente de bijoux développée avec **Symfony** dans le cadre de ma formation de Développeur web et web mobile (AFPA).
 
 
-## Fonctionnalités
+## Fonctionnalités principales
 
-- Catalogue de produits [avec catégories / recherche : à confirmer]
+- Catalogue de produits (avec catégories / recherche)
 - Panier (ajout, modification, suppression d'articles)
 - Processus de commande
 - Inscription et connexion des utilisateurs
 - Gestion des rôles (utilisateur / administrateur)
 - Paiement avec **Stripe** (en environnement de test)
 - E-mail de vérification à l'inscription avec un lien de confirmation
-- [Autres fonctionnalités : gestion des produits côté admin, etc.]
+- Gestion des produits côté admin
 
 ## Technologies utilisées
 
 - **Back-end** : PHP, Symfony, Doctrine ORM
-- **Front-end** : Twig, HTML/CSS, [Bootstrap / JavaScript : à confirmer]
+- **Front-end** : Twig, HTML/CSS, Tailwind, JavaScript
 - **Base de données** : MySQL
 - **Paiement** : Stripe (mode test)
 - **Outils** : Git, GitHub, [Docker : si utilisé]
@@ -55,8 +55,8 @@ L'application est ensuite accessible sur `http://localhost:8000`.
 
 | Rôle | Email | Mot de passe |
 |------|-------|--------------|
-| Administrateur | [à compléter] | [à compléter] |
-| Utilisateur | [à compléter] | [à compléter] |
+| Administrateur | adminTest@mail.com | admin123 |
+| Utilisateur | clientTest@mail.com | client123 |
 
 Pour tester le paiement Stripe, utiliser la carte de test `4242 4242 4242 4242` (date future et CVC au choix).
 
@@ -67,10 +67,6 @@ Pour tester le paiement Stripe, utiliser la carte de test `4242 4242 4242 4242` 
 - Gérer l'authentification et les rôles
 - Intégrer une API de paiement externe
 - Travailler avec Git sur la durée d'un projet
-
-## Pistes d'amélioration
-
-- [Ex. : tests automatisés, mise en ligne, gestion des stocks, etc.]
 
 ## Auteur
 
