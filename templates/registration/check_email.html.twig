@@ -1,0 +1,45 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Vérifiez votre email — MIMPI{% endblock %}
+
+{% block body %}
+    <section class="max-w-md mx-auto px-6 py-16 md:py-24">
+        <div class="text-center mb-8">
+            <h1 class="font-display text-4xl md:text-5xl tracking-[0.15em] text-espresso mt-3">Vérifiez votre email</h1>
+            <p class="divider-mimpi text-xs uppercase tracking-[0.3em] text-or mt-4">Mon compte</p>
+        </div>
+
+        <div class="bg-ivoire rounded-2xl border border-or/10 p-8 text-center">
+            <span class="text-or text-3xl">✦</span>
+
+            <p class="mt-4 text-sm text-espresso/80 leading-relaxed">
+                Un email de confirmation vient d'être envoyé
+                {% if email is defined and email %}
+                    à <span class="font-medium text-espresso">{{ email }}</span>
+                {% else %}
+                    à l'adresse que vous venez d'indiquer
+                {% endif %}
+                Cliquez sur le lien qu'il contient pour activer votre compte.
+            </p>
+
+            <p class="mt-3 text-xs text-espresso/50 leading-relaxed">
+                Le lien est valable 1 heure. Pensez à vérifier vos spams.
+            </p>
+
+            <a href="{{ path('app_login') }}"
+               class="mt-6 inline-block w-full bg-or text-ivoire rounded-full px-6 py-3 text-sm uppercase tracking-widest hover:bg-espresso transition-colors">
+                J'ai confirmé mon email — Se connecter
+            </a>
+
+            {# Optionnel — nécessite la route app_resend_verification (point 10)
+            <form method="post" action="{{ path('app_resend_verification') }}" class="mt-4">
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token('resend_verification') }}">
+                <input type="hidden" name="email" value="{{ email }}">
+                <button type="submit" class="text-sm text-or hover:text-espresso transition-colors underline">
+                    Renvoyer l'email de vérification
+                </button>
+            </form>
+            #}
+        </div>
+    </section>
+{% endblock %}

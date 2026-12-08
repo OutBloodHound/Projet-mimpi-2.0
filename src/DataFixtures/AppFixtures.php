@@ -27,7 +27,8 @@ class AppFixtures extends Fixture
             ->setPrenom('Test')
             ->setEmail('adminTest@mail.com')
             ->setRoles(['ROLE_ADMIN'])
-            ->setPassword($this->hasher->hashPassword($admin, 'admin123'));
+            ->setPassword($this->hasher->hashPassword($admin, 'admin123'))
+            ->setIsVerified(true);
         $manager->persist($admin);
 
 
@@ -36,7 +37,8 @@ class AppFixtures extends Fixture
             ->setPrenom('Test')
             ->setEmail('clientTest@mail.com')
             ->setRoles(['ROLE_USER'])
-            ->setPassword($this->hasher->hashPassword($client, 'client123'));
+            ->setPassword($this->hasher->hashPassword($client, 'admin123'))
+            ->setIsVerified(true);
         $manager->persist($client);
 
         //---Categories---------------------------------------

@@ -71,14 +71,14 @@
                         {# Formulaire d'ajout au panier envoyé en POST #}
                         <form method="POST" action="{{ path('panier_add', {'id': produit.id}) }}" class="flex flex-col sm:flex-row gap-4 sm:items-center">
                             {# Composant sélecteur de quantité stylisé #}
-                            <div class="flex items-center border border-or/30 rounded-full overflow-hidden w-fit">
-                                {# Bouton décrémental (-1) ciblé par le script qty-stepper.js #}
-                                <button type="button" data-step="-1" class="qty-btn w-10 h-10 flex items-center justify-center text-espresso hover:text-or transition-colors">−</button>
+                            <div data-controller="qty" class="flex items-center border border-or/30 rounded-full overflow-hidden w-fit">
+                                {# Bouton décrémental (-1) piloté par le contrôleur Stimulus qty #}
+                                <button type="button" data-action="click->qty#decrement" class="w-10 h-10 flex items-center justify-center text-espresso hover:text-or transition-colors">−</button>
                                 {# Contrôle de saisie Front-end (HTML5) : bornes min (1) et max (stock réel) #}
-                                <input type="number" name="quantite" value="1" min="1" max="{{ produit.stock }}"
+                                <input type="number" name="quantite" value="1" min="1" max="{{ produit.stock }}" data-qty-target="input"
                                 class="w-14 text-center border-0 focus:ring-0 bg-transparent text-sm [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none">
-                                {# Bouton incrémental (+1) ciblé par le script qty-stepper.js #}
-                                <button type="button" data-step="1" class="qty-btn w-10 h-10 flex items-center justify-center text-espresso hover:text-or transition-colors">+</button>
+                                {# Bouton incrémental (+1) piloté par le contrôleur Stimulus qty #}
+                                <button type="button" data-action="click->qty#increment" class="w-10 h-10 flex items-center justify-center text-espresso hover:text-or transition-colors">+</button>
                             </div>
                             {# Bouton de soumission du formulaire d'achat #}
                             <button type="submit" class="bg-or text-ivoire rounded-full px-8 py-3 text-sm uppercase tracking-widest hover:bg-espresso transition-colors w-full sm:w-auto">
